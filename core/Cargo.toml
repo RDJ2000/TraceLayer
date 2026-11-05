@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["tl-schema", "tl", "tl-app"]
+
+[workspace.package]
+edition = "2021"
+version = "1.0.0"

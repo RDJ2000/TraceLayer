@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TraceLayer v1.0 installer (WiX Toolset 3.x). Build with installer\build-msi.ps1. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define Version = "1.0.0" ?>
+  <?define UpgradeCode = "A1F40541-CAEE-449B-9F73-496AE203F866" ?>
+
+  <Product Id="*" Name="TraceLayer" Language="1033" Version="$(var.Version)" Manufacturer="TraceLayer"
+           UpgradeCode="$(var.UpgradeCode)">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"
+             Description="TraceLayer: local-first evidence analysis for Windows" Comments="Everything stays on your PC." />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of TraceLayer is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="TraceLayer.ico" SourceFile="$(var.Src)\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="TraceLayer.ico" />
+
+    <!-- The window needs the Microsoft Edge WebView2 Runtime (present on current Windows 10/11). -->
+    <Property Id="WV2_MACHINE">
+      <RegistrySearch Id="Wv2Machine" Root="HKLM" Key="SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no" />
+    </Property>
+    <Property Id="WV2_USER">
+      <RegistrySearch Id="Wv2User" Root="HKCU" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no" />
+    </Property>
+    <Condition Message="TraceLayer needs the Microsoft Edge WebView2 Runtime, which was not found. Install it from https://developer.microsoft.com/microsoft-edge/webview2/ and run this installer again.">
+      Installed OR WV2_MACHINE OR WV2_USER
+    </Condition>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="TraceLayer">
+          <Directory Id="CollectorDir" Name="collector" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppMenuDir" Name="TraceLayer" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="AppExe" Guid="*" Win64="yes">
+        <File Id="TraceLayerExe" Name="TraceLayer.exe" Source="$(var.Src)\TraceLayer.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="WebView2Loader" Guid="*" Win64="yes">
+        <File Id="WebView2LoaderDll" Name="WebView2Loader.dll" Source="$(var.Src)\WebView2Loader.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="CliExe" Guid="*" Win64="yes">
+        <File Id="TlExe" Name="tl.exe" Source="$(var.Src)\tl.exe" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="CollectorDir">
+      <Component Id="CollectPs1C" Guid="*" Win64="yes">
+        <File Id="CollectPs1" Name="Collect-TraceLayer.ps1" Source="$(var.Src)\collector\Collect-TraceLayer.ps1" KeyPath="yes" />
+      </Component>
+      <Component Id="VerifyPs1C" Guid="*" Win64="yes">
+        <File Id="VerifyPs1" Name="Verify-Case.ps1" Source="$(var.Src)\collector\Verify-Case.ps1" KeyPath="yes" />
+      </Component>
+      <Component Id="RunCmdC" Guid="*" Win64="yes">
+        <File Id="RunCmd" Name="run-collector.cmd" Source="$(var.Src)\collector\run-collector.cmd" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="AppMenuDir">
+      <Component Id="StartMenuShortcut" Guid="*" Win64="yes">
+        <Shortcut Id="AppShortcut" Name="TraceLayer" Description="Evidence analysis for Windows"
+                  Target="[INSTALLFOLDER]TraceLayer.exe" WorkingDirectory="INSTALLFOLDER" Icon="TraceLayer.ico" />
+        <RemoveFolder Id="RemoveAppMenuDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\TraceLayer" Name="shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Main" Title="TraceLayer" Level="1" ConfigurableDirectory="INSTALLFOLDER">
+      <ComponentRef Id="AppExe" />
+      <ComponentRef Id="WebView2Loader" />
+      <ComponentRef Id="CliExe" />
+      <ComponentRef Id="CollectPs1C" />
+      <ComponentRef Id="VerifyPs1C" />
+      <ComponentRef Id="RunCmdC" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <!-- Welcome -> choose folder -> install (no license page: the license is not decided yet). -->
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_InstallDir" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="3">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3">1</Publish>
+    </UI>
+  </Product>
+</Wix>

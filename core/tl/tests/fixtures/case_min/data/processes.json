@@ -1,0 +1,22 @@
+[
+  {
+    "PID": 100,
+    "ParentPID": 4,
+    "Name": "good.exe",
+    "Path": "C:\\Program Files\\Good\\good.exe",
+    "Signature": "Valid",
+    "Signer": "CN=Good Corp",
+    "Created": "/Date(1792656000000)/",
+    "CommandLine": "good.exe"
+  },
+  {
+    "PID": 200,
+    "ParentPID": 100,
+    "Name": "dropper.exe",
+    "Path": "C:\\Users\\fixture\\AppData\\Local\\Temp\\dropper.exe",
+    "Signature": "NotSigned",
+    "Signer": "",
+    "Created": "/Date(1792659600000)/",
+    "CommandLine": "dropper.exe"
+  }
+]

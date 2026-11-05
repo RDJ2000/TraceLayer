@@ -1,0 +1,13 @@
+{
+  "writable_markers": ["\\temp\\", "\\appdata\\", "\\downloads\\", "\\users\\public\\", "\\programdata\\"],
+  "writable_exempt": ["\\windowsapps\\", "\\programdata\\microsoft\\windows defender", "\\programdata\\microsoft\\windows\\start menu"],
+  "staging_markers": ["\\temp\\", "\\downloads\\", "\\users\\public\\", "\\$recycle.bin\\", "\\perflogs\\"],
+  "suspicious_cmd": ["-enc", "-encodedcommand", "frombase64string", "http://", "https://", "mshta", "-windowstyle hidden", "-w hidden", "wscript", "cscript", "regsvr32", "certutil"],
+  "ps_keywords": ["frombase64string", "-encodedcommand", " -enc ", "downloadstring", "downloadfile", "invoke-webrequest", "invoke-expression", "iex(", "add-mppreference", "set-mppreference", "net.webclient", "certutil", "bitsadmin", "mshta", "amsiinitfailed"],
+  "lolbins": ["powershell", "pwsh", "cmd", "mshta", "wscript", "cscript", "rundll32", "regsvr32", "certutil", "bitsadmin", "installutil", "regasm"],
+  "baseline": [
+    { "label": "Bitwarden", "rule": "autorun-entry", "contains": ["\\bitwarden\\"], "action": "demote", "reason": "Password manager that starts with Windows." },
+    { "label": "Discord", "rule": "autorun-entry", "contains": ["\\discord\\", "update.exe"], "action": "demote", "reason": "Discord's updater starts with Windows." },
+    { "label": "IObit", "contains": ["\\iobit\\"], "action": "cap_low", "tag": "pua", "reason": "IObit products reinstall filter drivers and services often. Potentially unwanted software, not a threat verdict." }
+  ]
+}

@@ -1,0 +1,8 @@
+[package]
+name = "tl-schema"
+edition.workspace = true
+version.workspace = true
+
+# Deliberately dependency-free for now: no proc-macros or build scripts, so it checks
+# without a C linker. Serde / FlatBuffers get added once the GNU toolchain is in place.
+[dependencies]

@@ -1,0 +1,13 @@
+[
+  {
+    "Name": "GoodSvc",
+    "DisplayName": "Good",
+    "State": "Running",
+    "ExePath": "C:\\Program Files\\Good\\good.exe",
+    "Signature": "Valid",
+    "Signer": "CN=Good Corp",
+    "SHA256": "AA",
+    "PathName": "C:\\Program Files\\Good\\good.exe",
+    "Account": "LocalSystem"
+  }
+]

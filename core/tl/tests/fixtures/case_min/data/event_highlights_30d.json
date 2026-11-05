@@ -1,0 +1,44 @@
+[
+  {
+    "Id": 12,
+    "LogName": "System",
+    "TimeCreated": "/Date(1791651180000)/",
+    "Message": "The operating system started."
+  },
+  {
+    "Id": 7045,
+    "LogName": "System",
+    "TimeCreated": "/Date(1791652517000)/",
+    "Message": "A service was installed in the system. | Service Name:  cpuzfix | Service File Name:  C:\\WINDOWS\\temp\\cpuzfix\\cpuzfix_x64.sys | Service Type:  kernel mode driver | Service Start Type:  demand start"
+  },
+  {
+    "Id": 5007,
+    "LogName": "Microsoft-Windows-Windows Defender/Operational",
+    "TimeCreated": "/Date(1791655020000)/",
+    "Message": "Microsoft Defender Antivirus Configuration has changed. | Old value: | New value: HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\D:\\ = 0x0"
+  },
+  {
+    "Id": 5007,
+    "LogName": "Microsoft-Windows-Windows Defender/Operational",
+    "TimeCreated": "/Date(1791655050000)/",
+    "Message": "Microsoft Defender Antivirus Configuration has changed. | Old value: | New value: HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\F:\\ = 0x0"
+  },
+  {
+    "Id": 4672,
+    "LogName": "Security",
+    "TimeCreated": "/Date(1791983940000)/",
+    "Message": "Special privileges assigned to new logon."
+  },
+  {
+    "Id": 4104,
+    "LogName": "Microsoft-Windows-PowerShell/Operational",
+    "TimeCreated": "/Date(1792486800000)/",
+    "Message": "Creating Scriptblock text (1 of 1): | $b = [Convert]::FromBase64String(\"QUJD\")"
+  },
+  {
+    "Id": 4104,
+    "LogName": "Microsoft-Windows-PowerShell/Operational",
+    "TimeCreated": "/Date(1792690680000)/",
+    "Message": "Creating Scriptblock text (1 of 1): | Invoke-WebRequest https://example.invalid/collector-self-check"
+  }
+]

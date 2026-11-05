@@ -1,0 +1,12 @@
+[
+  {
+    "Key": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "Name": "Bitwarden",
+    "Value": "C:\\Users\\fixture\\AppData\\Local\\Programs\\Bitwarden\\Bitwarden.exe"
+  },
+  {
+    "Key": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "Name": "Updater",
+    "Value": "powershell.exe -WindowStyle Hidden -enc QUJD"
+  }
+]

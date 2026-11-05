@@ -1,0 +1,8 @@
+target/
+node_modules/
+ui/app/dist/
+ui/app/.angular/
+installer/out/
+*.log
+Thumbs.db
+.DS_Store

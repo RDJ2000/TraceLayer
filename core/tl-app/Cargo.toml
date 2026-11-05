@@ -1,0 +1,13 @@
+[package]
+name = "tl-app"
+edition.workspace = true
+version.workspace = true
+description = "TraceLayer desktop app (Tauri)"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tl_core = { path = "../tl", package = "tl" }
+serde_json = "1"
