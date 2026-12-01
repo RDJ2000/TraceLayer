@@ -36,3 +36,5 @@ Rebuild the front end before building `tl-app`, because the app embeds `ui/app/d
 core\target\release\tl.exe dev-serve 7878   # bridge, answers only http://localhost:4200
 cd ui\app && npx ng serve --port 4200
 ```
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/rdj2000-tracelayer-yk9mbp?v=9aa35a788832f12f541e786e09e684bd)](https://m8ven.ai/mcp/rdj2000-tracelayer-yk9mbp?s=readme)
